@@ -1,1 +1,122 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A ONE REAL ESTATE & BUILDERS</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5f6f8;color:#222}
+header{background:#102b27;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:bold;color:#d5b56a}
+nav a{color:white;text-decoration:none;margin:10px;font-size:14px}
+.hero{background:linear-gradient(#0009,#0009),url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600') center/cover;padding:110px 20px;text-align:center;color:white}
+.hero h1{font-size:38px;margin-bottom:15px}
+.hero p{font-size:18px;margin-bottom:25px}
+.btn{background:#c5a45b;color:#102b27;padding:13px 24px;border-radius:5px;text-decoration:none;font-weight:bold;display:inline-block}
+section{padding:55px 6%}
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{font-size:29px;color:#163a32}
+.search{background:white;padding:25px;border-radius:10px;max-width:850px;margin:-35px auto 0;position:relative;box-shadow:0 5px 20px #0002}
+.search input,.search select{padding:13px;margin:5px;border:1px solid #ddd;border-radius:5px;width:30%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 3px 15px #0001}
+.card img{width:100%;height:190px;object-fit:cover}
+.card div{padding:18px}
+.card h3{color:#183b32;margin-bottom:10px}
+.card p{line-height:1.8;color:#666}
+.about{text-align:center;background:#e9efec;line-height:1.9}
+.contact{background:#102b27;color:white;text-align:center;line-height:2.2}
+footer{background:#091d19;color:white;text-align:center;padding:20px}
+@media(max-width:600px){
+.hero h1{font-size:29px}
+.search input,.search select{width:100%}
+header{gap:15px}
+nav a{margin:5px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">A ONE REAL ESTATE</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#properties">Properties</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>A ONE REAL ESTATE & BUILDERS</h1>
+<p>Your Trusted Partner in Property Investment</p>
+<a class="btn" href="#properties">Explore Properties</a>
+</div>
+
+<div class="search">
+<input id="keyword" placeholder="Search property or society">
+<select id="type">
+<option value="">All Properties</option>
+<option>Residential Plot</option>
+<option>House</option>
+<option>Commercial Plot</option>
+</select>
+<a class="btn" href="#properties" onclick="searchProperties()">Search</a>
+</div>
+
+<section id="properties">
+<div class="heading">
+<h2>Featured Locations</h2>
+<p>Find your dream property in Lahore</p>
+</div>
+<div class="cards" id="propertyCards">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800">
+<div><h3>Al-Hafeez Garden</h3><p>Residential and commercial properties available.</p><a class="btn" href="#contact">Inquire Now</a></div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800">
+<div><h3>IBL Homes</h3><p>Explore available plots and houses.</p><a class="btn" href="#contact">Inquire Now</a></div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800">
+<div><h3>Ghous Garden</h3><p>Buy and sell property with confidence.</p><a class="btn" href="#contact">Inquire Now</a></div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800">
+<div><h3>Central Park Lahore</h3><p>Residential plots and houses available.</p><a class="btn" href="#contact">Inquire Now</a></div>
+</div>
+</div>
+</section>
+
+<section class="about" id="about">
+<h2>About A ONE REAL ESTATE & BUILDERS</h2>
+<p>We provide professional real estate services in Lahore. Whether you want to buy, sell or invest in property, we are here to help you find the right opportunity.</p>
+</section>
+
+<section class="contact" id="contact">
+<h2>Contact Us</h2>
+<p>For Buying, Selling & Investment</p>
+<p>0333 4948023</p>
+<p>0321 3522417</p>
+<a class="btn" href="https://wa.me/923334948023">Chat on WhatsApp</a>
+</section>
+
+<footer>
+<p>© 2026 A ONE REAL ESTATE & BUILDERS. All Rights Reserved.</p>
+</footer>
+
+<script>
+function searchProperties(){
+let q=document.getElementById('keyword').value.toLowerCase();
+let cards=document.querySelectorAll('#propertyCards .card');
+cards.forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+</script>
+</body>
+</html>
+
