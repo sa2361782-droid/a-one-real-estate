@@ -132,6 +132,29 @@ function searchProperties(){
   <p id="loginMessage" style="margin-top:12px;"></p>
 </section>
 
+<section id="dashboard" style="display:none;max-width:600px;margin:30px auto;padding:20px;background:white;border-radius:12px;box-shadow:0 3px 15px #0002;">
+
+<h2>Admin Dashboard</h2>
+<h3>Add New Property</h3>
+
+<input id="propertyTitle" placeholder="Property Title" style="width:100%;padding:12px;margin:8px 0;">
+
+<input id="propertySociety" placeholder="Society Name" style="width:100%;padding:12px;margin:8px 0;">
+
+<input id="propertyPrice" placeholder="Price (PKR)" style="width:100%;padding:12px;margin:8px 0;">
+
+<input id="propertyArea" placeholder="Area (e.g. 5 Marla)" style="width:100%;padding:12px;margin:8px 0;">
+
+<textarea id="propertyDescription" placeholder="Property Description" style="width:100%;padding:12px;margin:8px 0;"></textarea>
+
+<input id="propertyImage" placeholder="Image URL" style="width:100%;padding:12px;margin:8px 0;">
+
+<button id="addPropertyBtn" style="width:100%;padding:12px;background:#102b27;color:white;border:0;border-radius:5px;">Add Property</button>
+
+<h3 style="margin-top:25px;">My Properties</h3>
+<div id="propertyList"></div>
+
+</section>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
