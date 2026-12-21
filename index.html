@@ -122,6 +122,26 @@ cards.forEach(card=>{
 card.style.display=card.innerText.toLowerCase().includes(q)?'block':'none';
 });
 }
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA9mQPdynYZ5dT70LUvLuUvMGzGHqENwQ4",
+  authDomain: "a-one-real-estate.firebaseapp.com",
+  projectId: "a-one-real-estate",
+  storageBucket: "a-one-real-estate.firebasestorage.app",
+  messagingSenderId: "850223098534",
+  appId: "1:850223098534:web:7601e4c114828be2006267"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+console.log("Firebase Connected!");
+</script>
 </script>
 </body>
 </html>
