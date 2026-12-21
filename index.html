@@ -157,7 +157,7 @@ function searchProperties(){
 </section>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 const firebaseConfig = {
@@ -172,6 +172,89 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
+document.getElementById("addPropertyBtn").addEventListener("click", async () => {
+  const user = auth.currentUser;
+
+  if (!user || user.uid !== "LUdOL36QEZdP8LthfgvpfCqv57B3") {
+    alert("Admin access required!");
+    return;
+  }
+
+  const title = document.getElementById("propertyTitle").value.trim();
+  const society = document.getElementById("propertySociety").value.trim();
+  const price = document.getElementById("propertyPrice").value.trim();
+  const area = document.getElementById("propertyArea").value.trim();
+  const description = document.getElementById("propertyDescription").value.trim();
+  const image = document.getElementById("propertyImage").value.trim();
+
+  if (!title || !society || !price || !area) {
+    alert("Please fill all required fields!");
+    return;
+  }
+
+  try {
+    await addDoc(collection(db, "properties"), {
+      title, society, price, area, description, image,
+      createdAt: serverTimestamp()
+    });
+
+    alert("Property saved successfully!");
+
+    document.getElementById("propertyTitle").value = "";
+    document.getElementById("propertySociety").value = "";
+    document.getElementById("propertyPrice").value = "";
+    document.getElementById("propertyArea").value = "";
+    document.getElementById("propertyDescription").value = "";
+    document.getElementById("propertyImage").value = "";
+
+  } catch (error) {
+    alert("Error: " + error.message);
+  }
+});
+async function loadProperties() {
+  const list = document.getElementById("propertyList");
+  list.innerHTML = "Loading...";
+
+  try {
+    const snapshot = await getDocs(collection(db, "properties"));
+    list.innerHTML = "";
+
+    snapshot.forEach((item) => {
+      const p = item.data();
+
+      const div = document.createElement("div");
+      div.style.cssText = "padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px;";
+
+      const title = document.createElement("h3");
+      title.textContent = p.title || "";
+
+      const details = document.createElement("p");
+      details.textContent = (p.society || "") + " | " + (p.area || "") + " | " + (p.price || "");
+
+      const del = document.createElement("button");
+      del.textContent = "Delete";
+      del.style.cssText = "padding:8px;background:#b00020;color:white;border:0;border-radius:5px;";
+
+      del.addEventListener("click", async () => {
+        if (confirm("Delete this property?")) {
+          await deleteDoc(doc(db, "properties", item.id));
+          loadProperties();
+        }
+      });
+
+      div.append(title, details, del);
+      list.appendChild(div);
+    });
+
+  } catch (error) {
+    list.textContent = "Error: " + error.message;
+  }
+}
+onAuthStateChanged(auth, (user) => {
+  if (user && user.uid === "LUdOL36QEZdP8LthfgvpfCqv57B3") {
+    loadProperties();
+  }
+});
 
 const adminUID = "LUdOL36QEZdP8LthfgvpfCqv57B3";
 const dashboard = document.getElementById("dashboard");
