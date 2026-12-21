@@ -116,23 +116,26 @@ nav a{margin:5px}
 
 <script>
 function searchProperties(){
-let q=document.getElementById('keyword').value.toLowerCase();
-let cards=document.querySelectorAll('#propertyCards .card');
-cards.forEach(card=>{
-card.style.display=card.innerText.toLowerCase().includes(q)?'block':'none';
-});
+  let q=document.getElementById('keyword').value.toLowerCase();
+  let cards=document.querySelectorAll('#propertyCards .card');
+  cards.forEach(card=>{
+    card.style.display=card.innerText.toLowerCase().includes(q)?'block':'none';
+  });
 }
-<div id="adminPanel" style="max-width:400px;margin:30px auto;padding:20px;background:#f5f5f5;border-radius:12px;">
-<h2>Admin Login</h2>
-<input id="adminEmail" type="email" placeholder="Admin Email" style="width:100%;padding:12px;margin:8px 0;">
-<input id="adminPassword" type="password" placeholder="Password" style="width:100%;padding:12px;margin:8px 0;">
-<button id="loginBtn" style="width:100%;padding:12px;background:#111;color:white;border:0;">Login</button>
-<p id="loginMessage"></p>
-</div>
+</script>
+
+<section id="adminPanel" style="max-width:400px;margin:30px auto;padding:20px;background:#fff;border-radius:12px;box-shadow:0 3px 15px #0002;">
+  <h2>Admin Login</h2>
+  <input id="adminEmail" type="email" placeholder="Admin Email" style="width:100%;padding:12px;margin:8px 0;">
+  <input id="adminPassword" type="password" placeholder="Password" style="width:100%;padding:12px;margin:8px 0;">
+  <button id="loginBtn" style="width:100%;padding:12px;background:#102b27;color:white;border:0;border-radius:5px;">Login</button>
+  <p id="loginMessage" style="margin-top:12px;"></p>
+</section>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyA9mQPdynYZ5dT70LUvLuUvMGzGHqENwQ4",
@@ -146,20 +149,21 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
+
 document.getElementById("loginBtn").addEventListener("click", async () => {
   const email = document.getElementById("adminEmail").value;
   const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("loginMessage");
 
   try {
     await signInWithEmailAndPassword(auth, email, password);
-    document.getElementById("loginMessage").innerText = "Login Successful!";
+    message.innerText = "Login Successful!";
   } catch (error) {
-    document.getElementById("loginMessage").innerText = "Login Failed: " + error.message;
+    message.innerText = "Login Failed: " + error.message;
   }
 });
-
-console.log("Firebase Connected!");
 </script>
 </body>
 </html>
+
 
