@@ -172,6 +172,79 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
+window.showSociety = async function(societyName) {
+
+  document.getElementById("properties").style.display = "none";
+  document.getElementById("societyResults").style.display = "block";
+
+  document.getElementById("societyTitle").innerText =
+    societyName + " - Available Properties";
+
+  const container = document.getElementById("publicPropertyCards");
+  container.innerHTML = "Loading properties...";
+
+  try {
+    const snapshot = await getDocs(collection(db, "properties"));
+
+    container.innerHTML = "";
+
+    let found = 0;
+
+    snapshot.forEach((item) => {
+      const p = item.data();
+
+      if ((p.society || "").trim().toLowerCase() !== societyName.trim().toLowerCase()) {
+        return;
+      }
+
+      found++;
+
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const img = document.createElement("img");
+      img.src = p.image || "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800";
+      img.alt = p.title || "Property";
+
+      const content = document.createElement("div");
+
+      const title = document.createElement("h3");
+      title.textContent = p.title || "Property";
+
+      const details = document.createElement("p");
+      details.textContent =
+        "Society: " + (p.society || "") +
+        "\nArea: " + (p.area || "") +
+        "\nPrice: " + (p.price || "") +
+        "\n" + (p.description || "");
+
+      details.style.whiteSpace = "pre-line";
+
+      const btn = document.createElement("a");
+      btn.className = "btn";
+      btn.textContent = "WhatsApp Inquiry";
+      btn.href = "https://wa.me/923334948023?text=" +
+        encodeURIComponent("I am interested in: " + p.title + " in " + p.society);
+      btn.target = "_blank";
+
+      content.append(title, details, btn);
+      card.append(img, content);
+      container.appendChild(card);
+    });
+
+    if (found === 0) {
+      container.textContent = "Currently no properties available in this society.";
+    }
+
+  } catch (error) {
+    container.textContent = "Error loading properties: " + error.message;
+  }
+};
+
+window.backToSocieties = function() {
+  document.getElementById("societyResults").style.display = "none";
+  document.getElementById("properties").style.display = "block";
+};
 document.getElementById("addPropertyBtn").addEventListener("click", async () => {
   const user = auth.currentUser;
 
