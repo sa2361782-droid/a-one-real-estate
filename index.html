@@ -68,33 +68,66 @@ nav a{margin:5px}
 
 <section id="properties">
 <div class="heading">
-<h2>Featured Locations</h2>
-<p>Find your dream property in Lahore</p>
+<h2>Our Housing Societies</h2>
+<p>Select your desired society to explore available properties</p>
 </div>
-<div class="cards" id="propertyCards">
+
+<div class="cards">
+
 <div class="card">
 <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800">
-<div><h3>Al-Hafeez Garden</h3><p>Residential and commercial properties available.</p><a class="btn" href="#contact">Inquire Now</a></div>
+<div>
+<h3>Al-Hafeez Garden</h3>
+<p>Explore available plots and houses.</p>
+<button class="btn" onclick="showSociety('Al-Hafeez Garden')">Inquire Now</button>
 </div>
-  
+</div>
+
 <div class="card">
 <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800">
 <div>
 <h3>Bismillah Housing Scheme</h3>
-<p>Residential and commercial properties available in Lahore.</p>
-<a class="btn" href="#contact">Inquire Now</a>
+<p>Explore available plots and houses.</p>
+<button class="btn" onclick="showSociety('Bismillah Housing Scheme')">Inquire Now</button>
 </div>
-<div><h3>IBL Homes</h3><p>Explore available plots and houses.</p><a class="btn" href="#contact">Inquire Now</a></div>
 </div>
+
 <div class="card">
 <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800">
-<div><h3>Ghous Garden</h3><p>Buy and sell property with confidence.</p><a class="btn" href="#contact">Inquire Now</a></div>
+<div>
+<h3>Ghous Garden</h3>
+<p>Explore available plots and houses.</p>
+<button class="btn" onclick="showSociety('Ghous Garden')">Inquire Now</button>
 </div>
+</div>
+
 <div class="card">
 <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800">
-<div><h3>Central Park Lahore</h3><p>Residential plots and houses available.</p><a class="btn" href="#contact">Inquire Now</a></div>
+<div>
+<h3>Central Park Lahore</h3>
+<p>Explore available plots and houses.</p>
+<button class="btn" onclick="showSociety('Central Park Lahore')">Inquire Now</button>
 </div>
 </div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800">
+<div>
+<h3>IBL Homes</h3>
+<p>Explore available plots and houses.</p>
+<button class="btn" onclick="showSociety('IBL Homes')">Inquire Now</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="societyResults" style="display:none">
+<div class="heading">
+<h2 id="societyTitle">Available Properties</h2>
+<button class="btn" onclick="backToSocieties()">Back to Societies</button>
+</div>
+<div class="cards" id="publicPropertyCards"></div>
 </section>
 
 <section class="about" id="about">
